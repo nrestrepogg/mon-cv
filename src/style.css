@@ -91,7 +91,7 @@ body::before {
   border-radius: 0;
   padding: 7rem max(1.5rem, calc((100vw - 72rem) / 2)) 3rem;
   background: transparent;
-  color: #fff;
+  color: #2a2a2e;
   box-shadow: none;
 }
 
@@ -99,7 +99,7 @@ body::before {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: #45002a;
+  background: #f8f3f6;
   content: "";
   pointer-events: none;
   animation: hero-cover-reveal 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -148,21 +148,21 @@ body::before {
   width: clamp(17rem, 28vw, 22rem);
   height: clamp(22.67rem, 37.33vw, 29.33rem);
   margin-top: calc(clamp(22.67rem, 37.33vw, 29.33rem) / -2);
-  border: 1px solid rgb(255 255 255 / 24%);
+  border: 1px solid rgb(99 0 60 / 15%);
   border-radius: 1.5rem;
   object-fit: cover;
   object-position: 50% 20%;
-  box-shadow: 0 24px 60px rgb(20 0 12 / 30%);
+  box-shadow: 0 24px 60px rgb(42 42 46 / 16%);
 }
 
 #en-tete h1 {
-  color: #fff;
+  color: #63003c;
   font-size: clamp(2.25rem, 4vw, 4rem);
   line-height: 1.04;
 }
 
 #en-tete p[data-hero-animate="title"] {
-  color: #f5eaf0;
+  color: #63003c;
 }
 
 #en-tete > p {
@@ -170,7 +170,7 @@ body::before {
   width: min(58%, 42rem);
   max-width: 42rem;
   margin-top: 1.25rem;
-  color: rgb(255 255 255 / 82%);
+  color: #524b50;
 }
 
 #en-tete > ul {
@@ -183,16 +183,16 @@ body::before {
 
 #en-tete > ul a,
 #en-tete > ul span {
-  border-color: rgb(255 255 255 / 25%);
+  border-color: rgb(99 0 60 / 20%);
   border-radius: 9999px;
-  background: rgb(255 255 255 / 10%);
-  color: #fff;
+  background: #fff;
+  color: #63003c;
 }
 
 #en-tete > ul a:hover {
-  border-color: rgb(255 255 255 / 50%);
-  background: rgb(255 255 255 / 20%);
-  color: #fff;
+  border-color: #a8728d;
+  background: #f5eaf0;
+  color: #45002a;
 }
 
 @media (min-width: 640px) {
@@ -212,14 +212,16 @@ body::before {
 
   #en-tete h1,
   #en-tete p[data-hero-animate="title"],
+  #en-tete > div:first-child > div:first-child > div > h1,
+  #en-tete > div:first-child > div:first-child > div > p[data-hero-animate="title"]:not(:first-child),
   #en-tete > p,
   #en-tete > ul {
     width: 100%;
     max-width: none;
   }
 
-  #en-tete h1 {
-    margin-top: 17rem;
+  #en-tete > div:first-child > div:first-child > div > h1 {
+    margin-block-start: 17rem;
   }
 
   #en-tete > div:first-child > div:first-child > img {

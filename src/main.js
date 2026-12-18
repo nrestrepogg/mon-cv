@@ -202,7 +202,7 @@ function buildNavbar(data) {
       type: 'button',
       'aria-label': data.meta.printButtonAriaLabel,
     },
-    [createIcon('printer', 'h-4 w-4 shrink-0'), el('span', '', { text: data.meta.printButtonLabel })],
+    [createIcon('printer', 'h-4 w-4 shrink-0'), el('span', 'hidden sm:inline', { text: data.meta.printButtonLabel })],
   );
 
   printBtn.addEventListener('click', () => window.print());
@@ -246,15 +246,15 @@ function buildNavbar(data) {
 
   const brandLink = el(
     'a',
-    'inline-flex items-center gap-2.5 rounded-md py-1 text-sm font-semibold text-prune hover:text-prune-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prune',
+    'inline-flex min-w-0 items-center gap-2.5 rounded-md py-1 text-sm font-semibold text-prune hover:text-prune-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-prune',
     { href: `#${data.header.id}` },
     [
       el(
         'span',
-        'inline-flex h-8 w-8 items-center justify-center rounded-md bg-prune font-display text-xs font-bold tracking-wider text-white',
+        'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-prune font-display text-xs font-bold tracking-wider text-white',
         { 'aria-hidden': 'true', text: data.header.initials },
       ),
-      el('span', 'font-display truncate max-w-36 sm:max-w-none', { text: data.header.name }),
+      el('span', 'font-display min-w-0 truncate max-w-36 sm:max-w-none', { text: data.header.name }),
     ],
   );
 
@@ -263,10 +263,10 @@ function buildNavbar(data) {
     'fixed inset-x-0 top-0 z-50 border-b border-prune-pale bg-white/95 backdrop-blur-sm print:hidden',
     { 'aria-label': data.meta.navAriaLabel },
     [
-      el('div', 'mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6', {}, [
+      el('div', 'mx-auto flex max-w-4xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6', {}, [
         brandLink,
         desktopList,
-        el('div', 'flex items-center gap-2', {}, [printBtn, languageBtn, menuToggleBtn]),
+        el('div', 'flex shrink-0 items-center gap-1.5 sm:gap-2', {}, [printBtn, languageBtn, menuToggleBtn]),
       ]),
       mobileDrawer,
     ],
@@ -296,7 +296,7 @@ function buildHeader(header) {
   const linkItems = (header.links || []).map((item) => {
     const iconEl = createIcon(item.icon, 'h-4 w-4 shrink-0 text-mauve print:text-anthracite');
     const baseCls =
-      'inline-flex items-center gap-2 rounded-lg border border-prune-pale bg-warm-white px-3.5 py-2 text-sm text-anthracite transition-colors print:border-prune-pale print:bg-white print:px-2 print:py-1 print:text-xs';
+      'inline-flex max-w-full items-center gap-2 rounded-lg border border-prune-pale bg-warm-white px-3.5 py-2 text-sm text-anthracite transition-colors print:border-prune-pale print:bg-white print:px-2 print:py-1 print:text-xs';
 
     if (item.href) {
       const attrs = {
@@ -314,7 +314,7 @@ function buildHeader(header) {
           attrs,
           [
             iconEl,
-            el('span', 'font-medium', { text: item.value }),
+            el('span', 'min-w-0 font-medium break-all', { text: item.value }),
             item.external ? createIcon('external', 'h-3.5 w-3.5 shrink-0 text-mauve print:hidden') : null,
           ],
         ),
@@ -594,7 +594,7 @@ function buildProjectsSection(projects) {
       { 'data-project-card': true },
       [
         el('div', '', {}, [
-          el('div', 'flex items-baseline justify-between gap-2', {}, [
+          el('div', 'flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5', {}, [
             el('h3', 'text-base font-semibold text-anthracite print:text-sm', { text: proj.name }),
             el('span', 'shrink-0 text-xs font-semibold text-anthracite-muted', { text: proj.period }),
           ]),

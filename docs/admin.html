@@ -854,7 +854,7 @@
         const workspaceEl = document.getElementById('workspace');
 
         /**
-         * Safely serialize JSON so <, > and </script> sequences cannot break out of <script type="application/json">.
+         * Safely serialize JSON so markup characters cannot close the application/json script element.
          */
         function safeJsonStringify(obj) {
           return JSON.stringify(obj, null, 2)
