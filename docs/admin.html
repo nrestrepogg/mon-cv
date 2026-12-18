@@ -1,0 +1,1940 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administration du CV</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <style>
+      @font-face {
+        font-family: 'Inter Variable';
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url('fonts/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+        unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+      }
+
+      @font-face {
+        font-family: 'Inter Variable';
+        font-style: normal;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url('fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+        unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+      }
+
+      @font-face {
+        font-family: 'Inter Variable';
+        font-style: italic;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url('fonts/inter-latin-ext-wght-italic.woff2') format('woff2-variations');
+        unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+      }
+
+      @font-face {
+        font-family: 'Inter Variable';
+        font-style: italic;
+        font-display: swap;
+        font-weight: 100 900;
+        src: url('fonts/inter-latin-wght-italic.woff2') format('woff2-variations');
+        unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+      }
+
+      :root {
+        --bg: #FBF8F6;
+        --surface: #FFFFFF;
+        --surface-muted: #F5EAF0;
+        --border: #F5EAF0;
+        --border-strong: #DFC8D5;
+        --text: #2A2A2E;
+        --text-secondary: #2A2A2E;
+        --text-muted: #524B50;
+        --accent: #63003C;
+        --accent-hover: #45002A;
+        --accent-soft: #F5EAF0;
+        --mauve: #A8728D;
+        --danger: #9F1239;
+        --danger-soft: #FFF1F2;
+        --radius: 14px;
+        --font-display: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      button, input, textarea, select {
+        font: inherit;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--text);
+        outline-offset: 2px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0.75rem 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .brand-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .draft-status {
+        margin: 0;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        padding: 0.45rem 0.85rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.825rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .btn:hover:not(:disabled) {
+        background: var(--surface-muted);
+      }
+
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+
+      .btn-accent {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-accent:hover:not(:disabled) {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+
+      .btn-danger {
+        color: var(--danger);
+        border-color: #fecaca;
+        background: var(--surface);
+      }
+
+      .btn-danger:hover:not(:disabled) {
+        background: var(--danger-soft);
+      }
+
+      .btn-sm {
+        padding: 0.28rem 0.55rem;
+        font-size: 0.75rem;
+        border-radius: 6px;
+      }
+
+      .banner-wrap {
+        max-width: 1440px;
+        margin: 0.75rem auto 0;
+        padding: 0 1rem;
+      }
+
+      .banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        border: 1px solid var(--mauve);
+        background: var(--accent-soft);
+        font-size: 0.875rem;
+        color: var(--text);
+      }
+
+      .banner.error {
+        border-color: #fecaca;
+        background: var(--danger-soft);
+        color: #7f1d1d;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .workspace {
+        max-width: 1440px;
+        margin: 1rem auto 2.5rem;
+        padding: 0 1rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        align-items: start;
+      }
+
+      @media (min-width: 1080px) {
+        .workspace {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        }
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .section-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        padding: 0.75rem;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+      }
+
+      .tab-btn {
+        padding: 0.4rem 0.75rem;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 0.825rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .tab-btn:hover {
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      .tab-btn[aria-selected="true"] {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .editor-body {
+        padding: 1.15rem;
+      }
+
+      .section-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.65rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+
+      @media (min-width: 640px) {
+        .field-grid.cols-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .field label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      .field input[type="text"],
+      .field input[type="url"],
+      .field input[type="email"],
+      .field input[type="number"],
+      .field select,
+      .field textarea {
+        width: 100%;
+        padding: 0.5rem 0.65rem;
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.875rem;
+      }
+
+      .field textarea {
+        min-height: 4.5rem;
+        resize: vertical;
+      }
+
+      .checkbox-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.825rem;
+        color: var(--text-secondary);
+        cursor: pointer;
+      }
+
+      .list-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin: 1.15rem 0 0.65rem;
+      }
+
+      .list-header h3 {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .card-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      .item-card {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg);
+        padding: 0.9rem;
+      }
+
+      .item-card-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .item-card-title {
+        font-size: 0.825rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .item-controls {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+
+      .sublist {
+        margin-top: 0.75rem;
+        padding-top: 0.65rem;
+        border-top: 1px dashed var(--border-strong);
+      }
+
+      .sublist-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.4rem;
+        margin-top: 0.45rem;
+      }
+
+      .sublist-row input,
+      .sublist-row textarea {
+        flex: 1;
+        min-width: 0;
+        padding: 0.4rem 0.6rem;
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.825rem;
+      }
+
+      .sublist-row textarea {
+        min-height: 3.2rem;
+        resize: vertical;
+      }
+
+      .photo-box {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.85rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg);
+        margin-top: 0.85rem;
+      }
+
+      .photo-thumb {
+        width: 76px;
+        height: 76px;
+        border-radius: 10px;
+        object-fit: cover;
+        object-position: 50% 22%;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+      }
+
+      .photo-placeholder {
+        width: 76px;
+        height: 76px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .help-text {
+        margin: 0.25rem 0 0;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      /* Preview panel matching CV aesthetic */
+      .preview-panel {
+        position: sticky;
+        top: 4.5rem;
+        max-height: calc(100vh - 5.5rem);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .preview-head {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .preview-head h2 {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .preview-scroll {
+        padding: 1rem;
+        overflow-y: auto;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .cv-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.25rem;
+        box-shadow: 0 1px 3px rgba(99, 0, 60, 0.04);
+      }
+
+      .cv-header-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.9rem;
+      }
+
+      .cv-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 10px;
+        object-fit: cover;
+        object-position: 50% 22%;
+        border: 1px solid var(--border);
+        box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--mauve);
+        flex-shrink: 0;
+      }
+
+      .cv-monogram {
+        width: 60px;
+        height: 60px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.05rem;
+        flex-shrink: 0;
+      }
+
+      .cv-availability {
+        display: inline-block;
+        margin: 0 0 0.35rem;
+        padding: 0.15rem 0.6rem;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        border: 1px solid var(--mauve);
+        color: var(--accent);
+        font-size: 0.72rem;
+        font-weight: 600;
+      }
+
+      .cv-name {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.38rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--accent);
+      }
+
+      .cv-title {
+        margin: 0.15rem 0 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .cv-tagline {
+        margin: 0.75rem 0 0;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: var(--text-secondary);
+      }
+
+      .cv-pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 0.75rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .cv-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.6rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--accent-soft);
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .cv-section-title {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin: 0 0 0.8rem;
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .cv-section-title::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--mauve);
+        opacity: 0.45;
+      }
+
+      .cv-timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 0.95rem;
+      }
+
+      .cv-entry {
+        position: relative;
+        border-left: 2px solid var(--border);
+        padding-left: 0.85rem;
+      }
+
+      .cv-entry::before {
+        content: "";
+        position: absolute;
+        left: -5px;
+        top: 0.4rem;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--mauve);
+      }
+
+      .cv-entry-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.35rem;
+      }
+
+      .cv-entry-title {
+        margin: 0;
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+
+      .cv-entry-period {
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .cv-entry-org {
+        margin: 0.1rem 0 0;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--accent);
+      }
+
+      .cv-entry-desc {
+        margin: 0.35rem 0 0;
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+
+      .cv-bullets {
+        margin: 0.35rem 0 0;
+        padding-left: 1.1rem;
+        font-size: 0.78rem;
+        color: var(--text-secondary);
+      }
+
+      .cv-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+
+      @media (min-width: 640px) {
+        .cv-grid-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .cv-box {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg);
+        padding: 0.65rem;
+      }
+
+      .cv-bar-track {
+        margin-top: 0.4rem;
+        height: 6px;
+        width: 100%;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        overflow: hidden;
+      }
+
+      .cv-bar-fill {
+        height: 100%;
+        background: var(--mauve);
+        border-radius: 999px;
+      }
+
+      .mobile-view-switch {
+        display: flex;
+        gap: 0.5rem;
+        max-width: 1440px;
+        margin: 0.75rem auto 0;
+        padding: 0 1rem;
+      }
+
+      @media (min-width: 1080px) {
+        .mobile-view-switch {
+          display: none;
+        }
+      }
+
+      @media (max-width: 1079px) {
+        .preview-panel {
+          position: static;
+          max-height: none;
+        }
+        .workspace[data-mobile-view="editor"] .preview-panel {
+          display: none;
+        }
+        .workspace[data-mobile-view="preview"] .editor-panel {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-badge" aria-hidden="true">CV</span>
+          <div>
+            <h1 class="brand-title">Éditeur du CV</h1>
+            <p class="draft-status" id="draft-status" aria-live="polite">Chargement des données…</p>
+          </div>
+        </div>
+        <div class="toolbar-actions">
+          <a class="btn" href="./">Voir le CV</a>
+          <label class="btn" for="import-html-input" title="Utile si la page est ouverte en local sans serveur">
+            Charger index.html
+            <input id="import-html-input" type="file" accept=".html,text/html" class="hidden" />
+          </label>
+          <label class="btn">
+            Importer JSON
+            <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button type="button" class="btn" id="export-json-btn">Exporter JSON</button>
+          <button type="button" class="btn btn-accent" id="publish-btn">Publier</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="banner-wrap" id="banner-wrap"></div>
+
+    <div class="mobile-view-switch" role="tablist" aria-label="Mode d'affichage mobile">
+      <button type="button" class="btn btn-primary" id="mobile-editor-btn" aria-selected="true">Éditeur</button>
+      <button type="button" class="btn" id="mobile-preview-btn" aria-selected="false">Aperçu</button>
+    </div>
+
+    <main class="workspace" id="workspace" data-mobile-view="editor">
+      <section class="panel editor-panel" aria-label="Formulaire d'édition du CV">
+        <div class="section-tabs" id="section-tabs" role="tablist" aria-label="Sections du CV"></div>
+        <div class="editor-body" id="editor-body"></div>
+      </section>
+
+      <aside class="panel preview-panel" aria-label="Aperçu en direct du CV">
+        <div class="preview-head">
+          <h2>Aperçu en direct</h2>
+          <button type="button" class="btn btn-sm" id="reset-from-source-btn">Réinitialiser depuis index.html</button>
+        </div>
+        <div class="preview-scroll" id="preview-scroll"></div>
+      </aside>
+    </main>
+
+    <script>
+      (function () {
+        const DRAFT_KEY = 'mon-cv-admin-draft-v1';
+        const CV_SCRIPT_REGEX = /(<script\b[^>]*\bid=["']cv-data["'][^>]*>)([\s\S]*?)(<\/script>)/i;
+        const VITE_DEV_SCRIPT_REGEX = /<script\b[^>]*\bsrc=["'][^"']*\/@vite\/[^"']*["'][^>]*>\s*<\/script>\s*/gi;
+
+        const TABS = [
+          { key: 'header', label: 'En-tête' },
+          { key: 'profile', label: 'Profil' },
+          { key: 'experiences', label: 'Expériences' },
+          { key: 'education', label: 'Formation' },
+          { key: 'skills', label: 'Compétences' },
+          { key: 'languages', label: 'Langues' },
+          { key: 'projects', label: 'Projets' },
+          { key: 'contact', label: 'Contact' },
+          { key: 'meta', label: 'Paramètres' },
+        ];
+
+        let state = null;
+        let sourceHtml = '';
+        let sourceJsonString = '';
+        let activeTab = 'header';
+
+        const draftStatusEl = document.getElementById('draft-status');
+        const bannerWrapEl = document.getElementById('banner-wrap');
+        const sectionTabsEl = document.getElementById('section-tabs');
+        const editorBodyEl = document.getElementById('editor-body');
+        const previewScrollEl = document.getElementById('preview-scroll');
+        const workspaceEl = document.getElementById('workspace');
+
+        /**
+         * Safely serialize JSON so <, > and </script> sequences cannot break out of <script type="application/json">.
+         */
+        function safeJsonStringify(obj) {
+          return JSON.stringify(obj, null, 2)
+            .replace(/</g, '\\u003c')
+            .replace(/>/g, '\\u003e');
+        }
+
+        /**
+         * Strip Vite dev server injected tags (e.g. /@vite/client) from index.html.
+         */
+        function stripViteDevLines(html) {
+          return html.replace(VITE_DEV_SCRIPT_REGEX, '');
+        }
+
+        /**
+         * Validate URLs before setting href on preview links.
+         */
+        function safeHref(url) {
+          if (!url || typeof url !== 'string') return '';
+          const trimmed = url.trim();
+          if (
+            trimmed.startsWith('https://') ||
+            trimmed.startsWith('http://') ||
+            trimmed.startsWith('mailto:') ||
+            trimmed.startsWith('tel:') ||
+            trimmed.startsWith('#') ||
+            trimmed.startsWith('/')
+          ) {
+            return trimmed;
+          }
+          return '';
+        }
+
+        /**
+         * Create a DOM node safely without innerHTML.
+         */
+        function el(tag, className, attrs, children) {
+          const node = document.createElement(tag);
+          if (className) node.className = className;
+          if (attrs) {
+            for (const [k, v] of Object.entries(attrs)) {
+              if (v === undefined || v === null || v === false) continue;
+              if (k === 'text') {
+                node.textContent = String(v);
+              } else if (v === true) {
+                node.setAttribute(k, '');
+              } else {
+                node.setAttribute(k, String(v));
+              }
+            }
+          }
+          if (children !== undefined && children !== null) {
+            const list = Array.isArray(children) ? children : [children];
+            for (const child of list) {
+              if (child === undefined || child === null || child === false) continue;
+              node.append(typeof child === 'string' ? document.createTextNode(child) : child);
+            }
+          }
+          return node;
+        }
+
+        function setStatus(message) {
+          draftStatusEl.textContent = message;
+        }
+
+        function showBanner(message, type, actions) {
+          bannerWrapEl.replaceChildren();
+          const btnGroup = el('div', 'toolbar-actions');
+          if (Array.isArray(actions)) {
+            for (const act of actions) {
+              const b = el('button', `btn btn-sm ${act.primary ? 'btn-accent' : ''}`, { type: 'button', text: act.label });
+              b.addEventListener('click', act.onClick);
+              btnGroup.appendChild(b);
+            }
+          }
+          const box = el('div', `banner ${type === 'error' ? 'error' : ''}`, { role: 'status' }, [
+            el('span', '', { text: message }),
+            btnGroup,
+          ]);
+          bannerWrapEl.appendChild(box);
+        }
+
+        function clearBanner() {
+          bannerWrapEl.replaceChildren();
+        }
+
+        function saveDraft() {
+          if (!state) return;
+          try {
+            const payload = {
+              updatedAt: new Date().toISOString(),
+              data: state,
+            };
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+            const timeLabel = new Date().toLocaleTimeString('fr-FR');
+            setStatus(`Brouillon enregistré localement (${timeLabel})`);
+          } catch (err) {
+            setStatus('Impossible d’enregistrer le brouillon dans localStorage.');
+          }
+        }
+
+        function clone(obj) {
+          return JSON.parse(JSON.stringify(obj));
+        }
+
+        function moveItem(arr, index, delta) {
+          const target = index + delta;
+          if (target < 0 || target >= arr.length) return;
+          const [removed] = arr.splice(index, 1);
+          arr.splice(target, 0, removed);
+        }
+
+        function createField(labelText, type, value, onInput, extraAttrs) {
+          const id = `fld-${Math.random().toString(36).slice(2, 9)}`;
+          const inputTag = type === 'textarea' ? 'textarea' : type === 'select' ? 'select' : 'input';
+          const attrs = { id, ...(extraAttrs || {}) };
+          if (inputTag === 'input') attrs.type = type;
+
+          const control = el(inputTag, '', attrs);
+          if (inputTag === 'select' && extraAttrs && Array.isArray(extraAttrs.options)) {
+            for (const opt of extraAttrs.options) {
+              control.appendChild(el('option', '', { value: opt.value, text: opt.label }));
+            }
+          }
+          control.value = value ?? '';
+
+          control.addEventListener('input', () => {
+            onInput(control.value);
+            saveDraft();
+            renderPreview();
+          });
+
+          return el('div', 'field', {}, [
+            el('label', '', { for: id, text: labelText }),
+            control,
+          ]);
+        }
+
+        function createCheckbox(labelText, checked, onChange) {
+          const cb = el('input', '', { type: 'checkbox' });
+          cb.checked = Boolean(checked);
+          cb.addEventListener('change', () => {
+            onChange(cb.checked);
+            saveDraft();
+            renderPreview();
+          });
+          return el('label', 'checkbox-row', {}, [cb, el('span', '', { text: labelText })]);
+        }
+
+        function createItemControls(arr, index, onRefresh) {
+          const upBtn = el('button', 'btn btn-sm', { type: 'button', text: '↑ Monter', disabled: index === 0 });
+          const downBtn = el('button', 'btn btn-sm', {
+            type: 'button',
+            text: '↓ Descendre',
+            disabled: index === arr.length - 1,
+          });
+          const delBtn = el('button', 'btn btn-sm btn-danger', { type: 'button', text: 'Supprimer' });
+
+          upBtn.addEventListener('click', () => {
+            moveItem(arr, index, -1);
+            saveDraft();
+            onRefresh();
+          });
+          downBtn.addEventListener('click', () => {
+            moveItem(arr, index, 1);
+            saveDraft();
+            onRefresh();
+          });
+          delBtn.addEventListener('click', () => {
+            arr.splice(index, 1);
+            saveDraft();
+            onRefresh();
+          });
+
+          return el('div', 'item-controls', {}, [upBtn, downBtn, delBtn]);
+        }
+
+        function createStringSublist(title, arr, placeholder, multiline) {
+          const wrapper = el('div', 'sublist');
+          const addBtn = el('button', 'btn btn-sm', { type: 'button', text: '+ Ajouter' });
+          const listContainer = el('div');
+
+          const renderRows = () => {
+            listContainer.replaceChildren();
+            arr.forEach((val, idx) => {
+              const input = el(multiline ? 'textarea' : 'input', '', multiline ? { placeholder } : { type: 'text', placeholder });
+              input.value = val || '';
+              input.addEventListener('input', () => {
+                arr[idx] = input.value;
+                saveDraft();
+                renderPreview();
+              });
+              const controls = createItemControls(arr, idx, () => {
+                renderRows();
+                renderPreview();
+              });
+              listContainer.appendChild(el('div', 'sublist-row', {}, [input, controls]));
+            });
+          };
+
+          addBtn.addEventListener('click', () => {
+            arr.push('');
+            saveDraft();
+            renderRows();
+            renderPreview();
+          });
+
+          wrapper.append(
+            el('div', 'list-header', { style: 'margin-top:0;' }, [
+              el('h3', '', { text: title }),
+              addBtn,
+            ]),
+            listContainer,
+          );
+          renderRows();
+          return wrapper;
+        }
+
+        function resizeImageToJpegBase64(file) {
+          return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onerror = () => reject(new Error('Lecture du fichier image impossible.'));
+            reader.onload = () => {
+              const img = new Image();
+              img.onerror = () => reject(new Error('Format d’image non reconnu.'));
+              img.onload = () => {
+                const MAX_WIDTH = 400;
+                let width = img.naturalWidth || img.width;
+                let height = img.naturalHeight || img.height;
+                if (width > MAX_WIDTH) {
+                  height = Math.round((height * MAX_WIDTH) / width);
+                  width = MAX_WIDTH;
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+                ctx.drawImage(img, 0, 0, width, height);
+                resolve({
+                  dataUrl: canvas.toDataURL('image/jpeg', 0.8),
+                  width,
+                  height,
+                });
+              };
+              img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        function renderTabs() {
+          sectionTabsEl.replaceChildren();
+          for (const tab of TABS) {
+            const btn = el('button', 'tab-btn', {
+              type: 'button',
+              role: 'tab',
+              'aria-selected': activeTab === tab.key ? 'true' : 'false',
+              text: tab.label,
+            });
+            btn.addEventListener('click', () => {
+              activeTab = tab.key;
+              renderTabs();
+              renderEditor();
+            });
+            sectionTabsEl.appendChild(btn);
+          }
+        }
+
+        function renderEditor() {
+          editorBodyEl.replaceChildren();
+          if (!state) return;
+
+          const refreshAll = () => {
+            renderEditor();
+            renderPreview();
+          };
+
+          if (activeTab === 'header') {
+            const h = state.header;
+            editorBodyEl.appendChild(
+              el('div', 'section-header', {}, el('h2', '', { text: 'En-tête' })),
+            );
+            editorBodyEl.appendChild(
+              el('div', 'field-grid cols-2', {}, [
+                createField('Nom complet', 'text', h.name, (v) => (h.name = v)),
+                createField('Initiales (monogramme)', 'text', h.initials, (v) => (h.initials = v)),
+                createField('Titre visé', 'text', h.title, (v) => (h.title = v)),
+                createField('Disponibilité', 'text', h.availability, (v) => (h.availability = v)),
+              ]),
+            );
+            editorBodyEl.appendChild(
+              el('div', 'field-grid', { style: 'margin-top:0.8rem;' }, [
+                createField('Phrase d’accroche', 'textarea', h.tagline, (v) => (h.tagline = v)),
+                createField('Texte alternatif de la photo', 'text', h.photoAlt, (v) => (h.photoAlt = v)),
+              ]),
+            );
+
+            // Photo uploader
+            const photoInput = el('input', 'hidden', { type: 'file', accept: 'image/*' });
+            const photoLabel = el('label', 'btn btn-sm', { text: 'Choisir une photo' }, photoInput);
+            const removePhotoBtn = el('button', 'btn btn-sm btn-danger', {
+              type: 'button',
+              text: 'Supprimer la photo',
+              disabled: !h.photo,
+            });
+            const photoInfo = el('p', 'help-text', {
+              text: h.photo
+                ? 'Image redimensionnée (max 400 px, JPEG 0,8) enregistrée dans les données.'
+                : 'Aucune photo enregistrée (le monogramme s’affiche à la place).',
+            });
+
+            photoInput.addEventListener('change', async () => {
+              const file = photoInput.files && photoInput.files[0];
+              if (!file) return;
+              try {
+                const res = await resizeImageToJpegBase64(file);
+                h.photo = res.dataUrl;
+                if (!h.photoAlt && h.name) {
+                  h.photoAlt = `Photo de profil de ${h.name}`;
+                }
+                saveDraft();
+                refreshAll();
+              } catch (err) {
+                showBanner(err.message, 'error');
+              }
+            });
+
+            removePhotoBtn.addEventListener('click', () => {
+              h.photo = '';
+              saveDraft();
+              refreshAll();
+            });
+
+            const thumb = h.photo
+              ? el('img', 'photo-thumb', { src: resolvePreviewPhoto(h.photo), alt: h.photoAlt || h.name })
+              : el('div', 'photo-placeholder', { text: h.initials || 'CV' });
+
+            editorBodyEl.appendChild(
+              el('div', 'photo-box', {}, [
+                thumb,
+                el('div', '', {}, [
+                  el('div', 'toolbar-actions', {}, [photoLabel, removePhotoBtn]),
+                  photoInfo,
+                ]),
+              ]),
+            );
+
+            // Header links
+            h.links = h.links || [];
+            const addLinkBtn = el('button', 'btn btn-sm btn-primary', { type: 'button', text: '+ Ajouter un lien' });
+            addLinkBtn.addEventListener('click', () => {
+              h.links.push({ label: '', value: '', href: '', icon: 'location', external: false, ariaLabel: '' });
+              saveDraft();
+              refreshAll();
+            });
+            editorBodyEl.appendChild(
+              el('div', 'list-header', {}, [el('h3', '', { text: 'Liens d’en-tête' }), addLinkBtn]),
+            );
+
+            const linkList = el('div', 'card-list');
+            h.links.forEach((lnk, idx) => {
+              linkList.appendChild(
+                el('div', 'item-card', {}, [
+                  el('div', 'item-card-bar', {}, [
+                    el('span', 'item-card-title', { text: lnk.label || lnk.value || `Lien #${idx + 1}` }),
+                    createItemControls(h.links, idx, refreshAll),
+                  ]),
+                  el('div', 'field-grid cols-2', {}, [
+                    createField('Libellé', 'text', lnk.label, (v) => (lnk.label = v)),
+                    createField('Valeur affichée', 'text', lnk.value, (v) => (lnk.value = v)),
+                    createField('URL / mailto:', 'text', lnk.href, (v) => (lnk.href = v)),
+                    createField('Icône', 'select', lnk.icon || 'location', (v) => (lnk.icon = v), {
+                      options: [
+                        { value: 'mail', label: 'E-mail' },
+                        { value: 'linkedin', label: 'LinkedIn' },
+                        { value: 'code', label: 'Code / GitHub' },
+                        { value: 'location', label: 'Localisation' },
+                      ],
+                    }),
+                    createField('Libellé accessible (aria-label)', 'text', lnk.ariaLabel, (v) => (lnk.ariaLabel = v)),
+                    el('div', 'field', { style: 'justify-content:end;' }, [
+                      createCheckbox('Ouvrir dans un nouvel onglet', lnk.external, (v) => (lnk.external = v)),
+                    ]),
+                  ]),
+                ]),
+              );
+            });
+            editorBodyEl.appendChild(linkList);
+            return;
+          }
+
+          if (activeTab === 'profile') {
+            const p = state.profile;
+            p.paragraphs = p.paragraphs || [];
+            editorBodyEl.appendChild(el('div', 'section-header', {}, el('h2', '', { text: 'Profil' })));
+            editorBodyEl.appendChild(
+              el('div', 'field-grid cols-2', {}, [
+                createField('Libellé du menu', 'text', p.navLabel, (v) => (p.navLabel = v)),
+                createField('Titre de la section', 'text', p.title, (v) => (p.title = v)),
+              ]),
+            );
+            editorBodyEl.appendChild(
+              createStringSublist('Paragraphes', p.paragraphs, 'Texte du paragraphe…', true),
+            );
+            return;
+          }
+
+          if (activeTab === 'experiences') {
+            const exp = state.experiences;
+            exp.items = exp.items || [];
+            const addBtn = el('button', 'btn btn-sm btn-primary', { type: 'button', text: '+ Ajouter une expérience' });
+            addBtn.addEventListener('click', () => {
+              exp.items.unshift({ role: '', company: '', location: '', period: '', summary: '', highlights: [] });
+              saveDraft();
+              refreshAll();
+            });
+            editorBodyEl.appendChild(el('div', 'section-header', {}, [el('h2', '', { text: 'Expériences' }), addBtn]));
+            editorBodyEl.appendChild(
+              el('div', 'field-grid cols-2', {}, [
+                createField('Libellé du menu', 'text', exp.navLabel, (v) => (exp.navLabel = v)),
+                createField('Titre de la section', 'text', exp.title, (v) => (exp.title = v)),
+              ]),
+            );
+
+            const list = el('div', 'card-list', { style: 'margin-top:1rem;' });
+            exp.items.forEach((item, idx) => {
+              item.highlights = item.highlights || [];
+              list.appendChild(
+                el('div', 'item-card', {}, [
+                  el('div', 'item-card-bar', {}, [
+                    el('span', 'item-card-title', { text: item.company || item.role || `Expérience #${idx + 1}` }),
+                    createItemControls(exp.items, idx, refreshAll),
+                  ]),
+                  el('div', 'field-grid cols-2', {}, [
+                    createField('Poste / Rôle', 'text', item.role, (v) => (item.role = v)),
+                    createField('Entreprise / Organisation', 'text', item.company, (v) => (item.company = v)),
+                    createField('Lieu', 'text', item.location, (v) => (item.location = v)),
+                    createField('Période', 'text', item.period, (v) => (item.period = v)),
+                  ]),
+                  el('div', 'field-grid', { style: 'margin-top:0.8rem;' }, [
+                    createField('Résumé', 'textarea', item.summary, (v) => (item.summary = v)),
+                  ]),
+                  createStringSublist('Points clés', item.highlights, 'Réalisation ou mission…', false),
+                ]),
+              );
+            });
+            editorBodyEl.appendChild(list);
+            return;
+          }
+
+          if (activeTab === 'education') {
+            const edu = state.education;
+            edu.items = edu.items || [];
+            const addBtn = el('button', 'btn btn-sm btn-primary', { type: 'button', text: '+ Ajouter une formation' });
+            addBtn.addEventListener('click', () => {
+              edu.items.unshift({ degree: '', school: '', location: '', period: '', details: '', highlights: [] });
+              saveDraft();
+              refreshAll();
+            });
+            editorBodyEl.appendChild(el('div', 'section-header', {}, [el('h2', '', { text: 'Formation' }), addBtn]));
+            editorBodyEl.appendChild(
+              el('div', 'field-grid cols-2', {}, [
+                createField('Libellé du menu', 'text', edu.navLabel, (v) => (edu.navLabel = v)),
+                createField('Titre de la section', 'text', edu.title, (v) => (edu.title = v)),
+              ]),
+            );
+
+            const list = el('div', 'card-list', { style: 'margin-top:1rem;' });
+            edu.items.forEach((item, idx) => {
+              item.highlights = item.highlights || [];
+              list.appendChild(
+                el('div', 'item-card', {}, [
+                  el('div', 'item-card-bar', {}, [
+                    el('span', 'item-card-title', { text: item.school || item.degree || `Formation #${idx + 1}` }),
+                    createItemControls(edu.items, idx, refreshAll),
+                  ]),
+                  el('div', 'field-grid cols-2', {}, [
+                    createField('Diplôme / Programme', 'text', item.degree, (v) => (item.degree = v)),
+                    createField('Établissement', 'text', item.school, (v) => (item.school = v)),
+                    createField('Lieu', 'text', item.location, (v) => (item.location = v)),
+                    createField('Période', 'text', item.period, (v) => (item.period = v)),
+                  ]),
+                  el('div', 'field-grid', { style: 'margin-top:0.8rem;' }, [
+                    createField('Détails', 'textarea', item.details, (v) => (item.details = v)),
+                  ]),
+                  createStringSublist('Distinctions / Points clés', item.highlights, 'Distinction ou cours clé…', false),
+                ]),
+              );
+            });
+            editorBodyEl.appendChild(list);
+            return;
+          }
+
+          if (activeTab === 'skills') {
+            const sk = state.skills;
+            sk.items = sk.items || [];
+            const addBtn = el('button', 'btn btn-sm btn-primary', { type: 'button', text: '+ Ajouter un bloc' });
+            addBtn.addEventListener('click', () => {
+              sk.items.push({ name: '', category: '', levelLabel: '', levelPercent: '', tags: [] });
+              saveDraft();
+              refreshAll();
+            });
+            editorBodyEl.appendChild(el('div', 'section-header', {}, [el('h2', '', { text: 'Compétences' }), addBtn]));
+            editorBodyEl.appendChild(
+              el('div', 'field-grid cols-2', {}, [
+                createField('Libellé du menu', 'text', sk.navLabel, (v) => (sk.navLabel = v)),
+                createField('Titre de la section', 'text', sk.title, (v) => (sk.title = v)),
+              ]),
+            );
+
+            const list = el('div', 'card-list', { style: 'margin-top:1rem;' });
+            sk.items.forEach((item, idx) => {
+              item.tags = item.tags || [];
+              list.appendChild(
+                el('div', 'item-card', {}, [
+                  el('div', 'item-card-bar', {}, [
+                    el('span', 'item-card-title', { text: item.name || `Compétence #${idx + 1}` }),
+                    createItemControls(sk.items, idx, refreshAll),
+                  ]),
+                  el('div', 'field-grid cols-2', {}, [
+                    createField('Nom / Catégorie principale', 'text', item.name, (v) => (item.name = v)),
+                    createField('Sous-catégorie (optionnel)', 'text', item.category, (v) => (item.category = v)),
+                    createField('Niveau affiché (optionnel)', 'text', item.levelLabel, (v) => (item.levelLabel = v)),
+                    createField(
+                      'Pourcentage 0–100 (optionnel)',
+                      'number',
+                      item.levelPercent ?? '',
+                      (v) => {
+                        item.levelPercent = v === '' ? undefined : Number(v);
+                      },
+                      { min: '0', max: '100' },
+                    ),
+                  ]),
+                  createStringSublist('Compétences / Outils associés', item.tags, 'Ex. Google Analytics…', false),
+                ]),
+              );
+            });
+            editorBodyEl.appendChild(list);
+            return;
+          }
+
+          if (activeTab === 'languages') {
+            const langs = state.languages;
+            langs.items = langs.items || [];
+            const addBtn = el('button', 'btn btn-sm btn-primary', { type: 'button', text: '+ Ajouter une langue' });
+            addBtn.addEventListener('click', () => {
+              langs.items.push({ name: '', level: '', certification: '' });
+              saveDraft();
+              refreshAll();
+            });
+            editorBodyEl.appendChild(el('div', 'section-header', {}, [el('h2', '', { text: 'Langues' }), addBtn]));
+            editorBodyEl.appendChild(
+              el('div', 'field-grid cols-2', {}, [
+                createField('Libellé du menu', 'text', langs.navLabel, (v) => (langs.navLabel = v)),
+                createField('Titre de la section', 'text', langs.title, (v) => (langs.title = v)),
+              ]),
+            );
+
+            const list = el('div', 'card-list', { style: 'margin-top:1rem;' });
+            langs.items.forEach((item, idx) => {
+              list.appendChild(
+                el('div', 'item-card', {}, [
+                  el('div', 'item-card-bar', {}, [
+                    el('span', 'item-card-title', { text: item.name || `Langue #${idx + 1}` }),
+                    createItemControls(langs.items, idx, refreshAll),
+                  ]),
+                  el('div', 'field-grid cols-2', {}, [
+                    createField('Langue', 'text', item.name, (v) => (item.name = v)),
+                    createField('Niveau', 'text', item.level, (v) => (item.level = v)),
+                    createField('Certification (optionnel)', 'text', item.certification, (v) => (item.certification = v)),
+                  ]),
+                ]),
+              );
+            });
+            editorBodyEl.appendChild(list);
+            return;
+          }
+
+          if (activeTab === 'projects') {
+            const pr = state.projects;
+            pr.items = pr.items || [];
+            const addBtn = el('button', 'btn btn-sm btn-primary', { type: 'button', text: '+ Ajouter un projet' });
+            addBtn.addEventListener('click', () => {
+              pr.items.unshift({ name: '', context: '', period: '', description: '', tags: [], url: '', urlLabel: '' });
+              saveDraft();
+              refreshAll();
+            });
+            editorBodyEl.appendChild(el('div', 'section-header', {}, [el('h2', '', { text: 'Projets' }), addBtn]));
+            editorBodyEl.appendChild(
+              el('div', 'field-grid cols-2', {}, [
+                createField('Libellé du menu', 'text', pr.navLabel, (v) => (pr.navLabel = v)),
+                createField('Titre de la section', 'text', pr.title, (v) => (pr.title = v)),
+              ]),
+            );
+
+            const list = el('div', 'card-list', { style: 'margin-top:1rem;' });
+            pr.items.forEach((item, idx) => {
+              item.tags = item.tags || [];
+              list.appendChild(
+                el('div', 'item-card', {}, [
+                  el('div', 'item-card-bar', {}, [
+                    el('span', 'item-card-title', { text: item.name || `Projet #${idx + 1}` }),
+                    createItemControls(pr.items, idx, refreshAll),
+                  ]),
+                  el('div', 'field-grid cols-2', {}, [
+                    createField('Nom du projet', 'text', item.name, (v) => (item.name = v)),
+                    createField('Contexte / Lieu', 'text', item.context, (v) => (item.context = v)),
+                    createField('Période', 'text', item.period, (v) => (item.period = v)),
+                    createField('Lien URL (optionnel)', 'url', item.url, (v) => (item.url = v)),
+                    createField('Libellé du lien (optionnel)', 'text', item.urlLabel, (v) => (item.urlLabel = v)),
+                  ]),
+                  el('div', 'field-grid', { style: 'margin-top:0.8rem;' }, [
+                    createField('Description', 'textarea', item.description, (v) => (item.description = v)),
+                  ]),
+                  createStringSublist('Mots-clés / Tags', item.tags, 'Ex. Stratégie marché…', false),
+                ]),
+              );
+            });
+            editorBodyEl.appendChild(list);
+            return;
+          }
+
+          if (activeTab === 'contact') {
+            const c = state.contact;
+            c.items = c.items || [];
+            const addBtn = el('button', 'btn btn-sm btn-primary', { type: 'button', text: '+ Ajouter un contact' });
+            addBtn.addEventListener('click', () => {
+              c.items.push({ label: '', value: '', href: '', external: false, copyable: false, ariaLabel: '' });
+              saveDraft();
+              refreshAll();
+            });
+            editorBodyEl.appendChild(el('div', 'section-header', {}, [el('h2', '', { text: 'Contact' }), addBtn]));
+            editorBodyEl.appendChild(
+              el('div', 'field-grid cols-2', {}, [
+                createField('Libellé du menu', 'text', c.navLabel, (v) => (c.navLabel = v)),
+                createField('Titre de la section', 'text', c.title, (v) => (c.title = v)),
+                createField('Texte bouton Copier', 'text', c.copyLabel, (v) => (c.copyLabel = v)),
+                createField('Texte état Copié', 'text', c.copiedLabel, (v) => (c.copiedLabel = v)),
+              ]),
+            );
+            editorBodyEl.appendChild(
+              el('div', 'field-grid', { style: 'margin-top:0.8rem;' }, [
+                createField('Introduction (optionnel)', 'textarea', c.intro, (v) => (c.intro = v)),
+              ]),
+            );
+
+            const list = el('div', 'card-list', { style: 'margin-top:1rem;' });
+            c.items.forEach((item, idx) => {
+              list.appendChild(
+                el('div', 'item-card', {}, [
+                  el('div', 'item-card-bar', {}, [
+                    el('span', 'item-card-title', { text: item.label || item.value || `Contact #${idx + 1}` }),
+                    createItemControls(c.items, idx, refreshAll),
+                  ]),
+                  el('div', 'field-grid cols-2', {}, [
+                    createField('Libellé', 'text', item.label, (v) => (item.label = v)),
+                    createField('Valeur affichée', 'text', item.value, (v) => (item.value = v)),
+                    createField('Lien (mailto:, https://…)', 'text', item.href, (v) => (item.href = v)),
+                    createField('Libellé accessible (aria-label)', 'text', item.ariaLabel, (v) => (item.ariaLabel = v)),
+                    createCheckbox('Ouvrir dans un nouvel onglet', item.external, (v) => (item.external = v)),
+                    createCheckbox('Afficher bouton Copier', item.copyable, (v) => (item.copyable = v)),
+                  ]),
+                ]),
+              );
+            });
+            editorBodyEl.appendChild(list);
+            return;
+          }
+
+          if (activeTab === 'meta') {
+            const m = state.meta;
+            editorBodyEl.appendChild(el('div', 'section-header', {}, el('h2', '', { text: 'Paramètres généraux' })));
+            editorBodyEl.appendChild(
+              el('div', 'field-grid cols-2', {}, [
+                createField('Titre de l’onglet (<title>)', 'text', m.pageTitle, (v) => (m.pageTitle = v)),
+                createField('Bouton Imprimer', 'text', m.printButtonLabel, (v) => (m.printButtonLabel = v)),
+                createField('Lien d’évitement clavier', 'text', m.skipLinkLabel, (v) => (m.skipLinkLabel = v)),
+                createField('Pied de page', 'text', m.footerText, (v) => (m.footerText = v)),
+              ]),
+            );
+          }
+        }
+
+        function resolvePreviewPhoto(photo) {
+          if (!photo) return '';
+          if (photo.startsWith('./assets/')) {
+            return photo.replace('./', '/src/');
+          }
+          return photo;
+        }
+
+        function renderPreview() {
+          previewScrollEl.replaceChildren();
+          if (!state) return;
+
+          // Header preview
+          const h = state.header || {};
+          const photoSrc = resolvePreviewPhoto(h.photo);
+          const avatar = photoSrc
+            ? el('img', 'cv-avatar', { src: photoSrc, alt: h.photoAlt || h.name || '' })
+            : el('div', 'cv-monogram', { text: h.initials || '' });
+
+          const headerInfo = el('div', '', {}, [
+            h.availability ? el('p', 'cv-availability', { text: h.availability }) : null,
+            el('h3', 'cv-name', { text: h.name || '' }),
+            el('p', 'cv-title', { text: h.title || '' }),
+          ]);
+
+          const linksRow = el(
+            'ul',
+            'cv-pill-row',
+            {},
+            (h.links || []).map((lnk) => {
+              const href = safeHref(lnk.href);
+              return el(
+                'li',
+                '',
+                {},
+                href
+                  ? el('a', 'cv-pill', { href, target: lnk.external ? '_blank' : null, rel: lnk.external ? 'noopener noreferrer' : null, text: lnk.value || lnk.label })
+                  : el('span', 'cv-pill', { text: lnk.value || lnk.label }),
+              );
+            }),
+          );
+
+          previewScrollEl.appendChild(
+            el('section', 'cv-card', {}, [
+              el('div', 'cv-header-row', {}, [avatar, headerInfo]),
+              h.tagline ? el('p', 'cv-tagline', { text: h.tagline }) : null,
+              linksRow,
+            ]),
+          );
+
+          // Profile preview
+          if (state.profile) {
+            previewScrollEl.appendChild(
+              el('section', 'cv-card', {}, [
+                el('h3', 'cv-section-title', { text: state.profile.title || '' }),
+                ...(state.profile.paragraphs || []).map((p) => el('p', 'cv-entry-desc', { text: p })),
+              ]),
+            );
+          }
+
+          // Experiences & Education preview
+          const renderTimeline = (section, isExp) => {
+            if (!section) return;
+            previewScrollEl.appendChild(
+              el('section', 'cv-card', {}, [
+                el('h3', 'cv-section-title', { text: section.title || '' }),
+                el(
+                  'div',
+                  'cv-timeline',
+                  {},
+                  (section.items || []).map((item) =>
+                    el('article', 'cv-entry', {}, [
+                      el('div', 'cv-entry-top', {}, [
+                        el('h4', 'cv-entry-title', { text: isExp ? item.role : item.degree }),
+                        el('span', 'cv-entry-period', { text: item.period || '' }),
+                      ]),
+                      el('p', 'cv-entry-org', {
+                        text: item.location ? `${isExp ? item.company : item.school} · ${item.location}` : isExp ? item.company : item.school,
+                      }),
+                      (isExp ? item.summary : item.details)
+                        ? el('p', 'cv-entry-desc', { text: isExp ? item.summary : item.details })
+                        : null,
+                      item.highlights && item.highlights.length > 0
+                        ? el('ul', 'cv-bullets', {}, item.highlights.map((b) => el('li', '', { text: b })))
+                        : null,
+                    ]),
+                  ),
+                ),
+              ]),
+            );
+          };
+
+          renderTimeline(state.experiences, true);
+          renderTimeline(state.education, false);
+
+          // Skills preview
+          if (state.skills) {
+            previewScrollEl.appendChild(
+              el('section', 'cv-card', {}, [
+                el('h3', 'cv-section-title', { text: state.skills.title || '' }),
+                el(
+                  'div',
+                  'cv-grid-2',
+                  {},
+                  (state.skills.items || []).map((sk) => {
+                    const hasPct = typeof sk.levelPercent === 'number' && sk.levelPercent > 0;
+                    const bar = hasPct
+                      ? el('div', 'cv-bar-track', {}, el('div', 'cv-bar-fill', { style: `width:${Math.min(100, Math.max(0, sk.levelPercent))}%` }))
+                      : null;
+                    return el('div', 'cv-box', {}, [
+                      el('div', 'cv-entry-top', {}, [
+                        el('strong', '', { style: 'font-size:0.82rem;', text: sk.name || '' }),
+                        sk.levelLabel || hasPct
+                          ? el('span', 'cv-entry-period', { text: sk.levelLabel && hasPct ? `${sk.levelLabel} (${sk.levelPercent} %)` : sk.levelLabel || `${sk.levelPercent} %` })
+                          : null,
+                      ]),
+                      bar,
+                      sk.tags && sk.tags.length > 0
+                        ? el('ul', 'cv-pill-row', {}, sk.tags.map((t) => el('li', 'cv-pill', { text: t })))
+                        : null,
+                    ]);
+                  }),
+                ),
+              ]),
+            );
+          }
+
+          // Languages preview
+          if (state.languages) {
+            previewScrollEl.appendChild(
+              el('section', 'cv-card', {}, [
+                el('h3', 'cv-section-title', { text: state.languages.title || '' }),
+                el(
+                  'div',
+                  'cv-grid-2',
+                  {},
+                  (state.languages.items || []).map((l) =>
+                    el('div', 'cv-box', {}, [
+                      el('strong', '', { style: 'font-size:0.82rem;', text: l.name || '' }),
+                      el('p', 'cv-entry-desc', {
+                        text: l.certification ? `${l.level} · ${l.certification}` : l.level || '',
+                      }),
+                    ]),
+                  ),
+                ),
+              ]),
+            );
+          }
+
+          // Projects preview
+          if (state.projects) {
+            previewScrollEl.appendChild(
+              el('section', 'cv-card', {}, [
+                el('h3', 'cv-section-title', { text: state.projects.title || '' }),
+                el(
+                  'div',
+                  'cv-grid-2',
+                  {},
+                  (state.projects.items || []).map((pr) => {
+                    const href = safeHref(pr.url);
+                    return el('article', 'cv-box', {}, [
+                      el('div', 'cv-entry-top', {}, [
+                        el('strong', '', { style: 'font-size:0.82rem;', text: pr.name || '' }),
+                        el('span', 'cv-entry-period', { text: pr.period || '' }),
+                      ]),
+                      pr.context ? el('p', 'cv-entry-org', { text: pr.context }) : null,
+                      pr.description ? el('p', 'cv-entry-desc', { text: pr.description }) : null,
+                      pr.tags && pr.tags.length > 0
+                        ? el('ul', 'cv-pill-row', {}, pr.tags.map((t) => el('li', 'cv-pill', { text: t })))
+                        : null,
+                      href
+                        ? el('p', 'cv-entry-desc', {}, el('a', '', { href, target: '_blank', rel: 'noopener noreferrer', text: pr.urlLabel || href }))
+                        : null,
+                    ]);
+                  }),
+                ),
+              ]),
+            );
+          }
+
+          // Contact preview
+          if (state.contact) {
+            previewScrollEl.appendChild(
+              el('section', 'cv-card', {}, [
+                el('h3', 'cv-section-title', { text: state.contact.title || '' }),
+                state.contact.intro ? el('p', 'cv-entry-desc', { text: state.contact.intro }) : null,
+                el(
+                  'div',
+                  'cv-grid-2',
+                  { style: 'margin-top:0.5rem;' },
+                  (state.contact.items || []).map((item) => {
+                    const href = safeHref(item.href);
+                    return el('div', 'cv-box', {}, [
+                      el('div', 'cv-entry-period', { text: item.label || '' }),
+                      href
+                        ? el('a', '', {
+                            style: 'font-size:0.82rem;font-weight:600;word-break:break-all;',
+                            href,
+                            target: item.external ? '_blank' : null,
+                            rel: item.external ? 'noopener noreferrer' : null,
+                            text: item.value || '',
+                          })
+                        : el('div', '', { style: 'font-size:0.82rem;font-weight:600;', text: item.value || '' }),
+                    ]);
+                  }),
+                ),
+              ]),
+            );
+          }
+        }
+
+        function loadFromIndexHtmlText(rawHtml) {
+          const cleaned = stripViteDevLines(rawHtml);
+          const match = cleaned.match(CV_SCRIPT_REGEX);
+          if (!match) {
+            throw new Error('Bloc <script type="application/json" id="cv-data"> introuvable dans index.html.');
+          }
+          const parsed = JSON.parse(match[2]);
+          sourceHtml = cleaned;
+          sourceJsonString = JSON.stringify(parsed);
+          state = clone(parsed);
+          setStatus('Données chargées depuis index.html');
+          renderTabs();
+          renderEditor();
+          renderPreview();
+          checkPendingDraft();
+        }
+
+        function checkPendingDraft() {
+          try {
+            const rawDraft = localStorage.getItem(DRAFT_KEY);
+            if (!rawDraft) return;
+            const draft = JSON.parse(rawDraft);
+            if (!draft || !draft.data) return;
+            if (JSON.stringify(draft.data) === sourceJsonString) return;
+
+            const formattedDate = draft.updatedAt
+              ? new Date(draft.updatedAt).toLocaleString('fr-FR')
+              : 'récent';
+
+            showBanner(
+              `Un brouillon local (${formattedDate}) a été trouvé dans votre navigateur.`,
+              'info',
+              [
+                {
+                  label: 'Restaurer le brouillon',
+                  primary: true,
+                  onClick: () => {
+                    state = clone(draft.data);
+                    clearBanner();
+                    setStatus(`Brouillon restauré (${formattedDate})`);
+                    renderEditor();
+                    renderPreview();
+                  },
+                },
+                {
+                  label: 'Ignorer',
+                  primary: false,
+                  onClick: () => {
+                    localStorage.removeItem(DRAFT_KEY);
+                    clearBanner();
+                    setStatus('Brouillon ignoré — version de index.html affichée.');
+                  },
+                },
+              ],
+            );
+          } catch {
+            // Ignore malformed localStorage entry
+          }
+        }
+
+        function downloadFile(filename, content, mimeType) {
+          const blob = new Blob([content], { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function publishHtml() {
+          if (!state) return;
+          if (!sourceHtml) {
+            showBanner('Chargez d’abord index.html avant de publier.', 'error');
+            return;
+          }
+          const cleanHtml = stripViteDevLines(sourceHtml);
+          if (!CV_SCRIPT_REGEX.test(cleanHtml)) {
+            showBanner('Bloc cv-data introuvable dans le fichier source.', 'error');
+            return;
+          }
+          const escapedJson = safeJsonStringify(state)
+            .split('\n')
+            .map((line) => `      ${line}`)
+            .join('\n');
+
+          const published = cleanHtml.replace(CV_SCRIPT_REGEX, (_full, openTag, _oldBody, closeTag) => {
+            return `${openTag}\n${escapedJson}\n    ${closeTag}`;
+          });
+
+          downloadFile('index.html', published, 'text/html;charset=utf-8');
+          setStatus('Fichier index.html prêt et téléchargé.');
+        }
+
+        // Toolbar events
+        document.getElementById('export-json-btn').addEventListener('click', () => {
+          if (!state) return;
+          downloadFile('cv-data.json', safeJsonStringify(state), 'application/json;charset=utf-8');
+          setStatus('Données exportées dans cv-data.json.');
+        });
+
+        document.getElementById('import-json-input').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (!parsed || typeof parsed !== 'object' || !parsed.header) {
+                throw new Error('Le fichier JSON ne correspond pas à la structure attendue du CV.');
+              }
+              state = parsed;
+              clearBanner();
+              saveDraft();
+              renderEditor();
+              renderPreview();
+              setStatus('Fichier JSON importé avec succès.');
+            } catch (err) {
+              showBanner(err.message || 'JSON invalide.', 'error');
+            }
+          };
+          reader.readAsText(file, 'utf-8');
+          e.target.value = '';
+        });
+
+        document.getElementById('import-html-input').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              clearBanner();
+              loadFromIndexHtmlText(String(reader.result));
+            } catch (err) {
+              showBanner(err.message, 'error');
+            }
+          };
+          reader.readAsText(file, 'utf-8');
+          e.target.value = '';
+        });
+
+        document.getElementById('publish-btn').addEventListener('click', publishHtml);
+
+        document.getElementById('reset-from-source-btn').addEventListener('click', () => {
+          if (!sourceHtml) return;
+          localStorage.removeItem(DRAFT_KEY);
+          clearBanner();
+          loadFromIndexHtmlText(sourceHtml);
+          setStatus('Données réinitialisées depuis index.html.');
+        });
+
+        // Mobile editor / preview switch
+        const mobileEditorBtn = document.getElementById('mobile-editor-btn');
+        const mobilePreviewBtn = document.getElementById('mobile-preview-btn');
+        mobileEditorBtn.addEventListener('click', () => {
+          workspaceEl.setAttribute('data-mobile-view', 'editor');
+          mobileEditorBtn.classList.add('btn-primary');
+          mobilePreviewBtn.classList.remove('btn-primary');
+        });
+        mobilePreviewBtn.addEventListener('click', () => {
+          workspaceEl.setAttribute('data-mobile-view', 'preview');
+          mobilePreviewBtn.classList.add('btn-primary');
+          mobileEditorBtn.classList.remove('btn-primary');
+        });
+
+        // Initial load of ./index.html
+        fetch('./index.html', { cache: 'no-store' })
+          .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.text();
+          })
+          .then((htmlText) => {
+            loadFromIndexHtmlText(htmlText);
+          })
+          .catch(() => {
+            setStatus('Lecture automatique impossible — utilisez « Charger index.html ».');
+            showBanner(
+              'Impossible de lire index.html automatiquement (ex. ouverture via file://). Utilisez le bouton « Charger index.html » ci-dessus.',
+              'error',
+            );
+          });
+      })();
+    </script>
+  </body>
+</html>

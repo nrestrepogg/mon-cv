@@ -1,13 +1,648 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mon-cv</title>
+    <title>CV</title>
   </head>
-  <body>
+  <body class="bg-warm-white font-sans text-anthracite antialiased selection:bg-prune selection:text-white">
     <div id="app"></div>
+
+    <script type="application/json" id="cv-data">
+      {
+        "meta": {
+          "pageTitle": "Nataly Restrepo Giraldo — Stage en Stratégie et Management International",
+          "languageCode": "fr",
+          "languageToggleLabel": "EN",
+          "languageToggleAriaLabel": "Voir le CV en anglais",
+          "skipLinkLabel": "Aller au contenu principal",
+          "navAriaLabel": "Navigation principale du CV",
+          "menuOpenLabel": "Ouvrir le menu de navigation",
+          "menuCloseLabel": "Fermer le menu de navigation",
+          "printButtonLabel": "Imprimer / PDF",
+          "printButtonAriaLabel": "Imprimer le CV ou l'enregistrer au format PDF",
+          "footerText": "CV en ligne — Version imprimable au format A4.",
+          "footerLegalLabel": "Mentions légales"
+        },
+        "header": {
+          "id": "en-tete",
+          "name": "Nataly Restrepo Giraldo",
+          "initials": "NR",
+          "monogramAlt": "Monogramme de Nataly Restrepo Giraldo",
+          "photo": "./assets/profile.jpg",
+          "photoAlt": "Photo de profil de Nataly Restrepo Giraldo",
+          "title": "Stage en Stratégie et Management International",
+          "availability": "",
+          "tagline": "Diplômée en Affaires Internationales (top 5 % de ma promotion) et étudiante en Master Management Stratégique à l'Université Paris-Saclay, expérimentée dans des projets multinationaux en Europe, Amérique latine, Asie et Nouvelle-Zélande.",
+          "links": [
+            {
+              "label": "E-mail",
+              "value": "nrestrepogiraldo@gmail.com",
+              "href": "mailto:nrestrepogiraldo@gmail.com",
+              "icon": "mail",
+              "external": false,
+              "ariaLabel": "Envoyer un e-mail à nrestrepogiraldo@gmail.com"
+            },
+            {
+              "label": "LinkedIn",
+              "value": "www.linkedin.com/in/natalyrestrepog",
+              "href": "https://www.linkedin.com/in/natalyrestrepog",
+              "icon": "linkedin",
+              "external": true,
+              "ariaLabel": "Profil LinkedIn de Nataly Restrepo Giraldo (nouvel onglet)"
+            },
+            {
+              "label": "Localisation",
+              "value": "Paris, France",
+              "href": "",
+              "icon": "location",
+              "external": false,
+              "ariaLabel": "Localisation : Paris, France"
+            }
+          ]
+        },
+        "profile": {
+          "id": "profil",
+          "navLabel": "Profil",
+          "title": "Profil",
+          "paragraphs": [
+            "Diplômée en Affaires Internationales (top 5 % de ma promotion) avec une spécialisation en commerce international et stratégie globale, je poursuis actuellement un Master 1 Stratégie et Management à l'International à l'Université Paris-Saclay, après un échange académique à l'EM Strasbourg Business School.",
+            "Expérimentée dans des projets multinationaux en Europe, en Amérique latine, au Japon, en Chine et en Nouvelle-Zélande, j'ai également présenté des travaux de recherche aux conférences nationales RedCOLSI en Colombie. Je m'intéresse à l'entrepreneuriat, au commerce international, au marketing, au conseil et aux solutions d'entreprise créant de la valeur économique et sociale."
+          ]
+        },
+        "experiences": {
+          "id": "experiences",
+          "navLabel": "Expériences",
+          "title": "Expériences professionnelles",
+          "items": [
+            {
+              "role": "Stagiaire analyste en développement commercial et marketing",
+              "company": "ONEtoONE Corporate Finance",
+              "location": "Medellín, Colombie",
+              "period": "Janvier 2026 – Juillet 2026",
+              "summary": "Soutien aux opérations de fusions-acquisitions (M&A) : préparation de documents de transaction et coordination des échanges avec des partenaires potentiels.",
+              "highlights": [
+                "Contribution à la nouvelle stratégie commerciale et marketing du bureau de Medellín : gestion des campagnes Google Ads et LinkedIn Ads.",
+                "Prospection stratégique de plus de 1 000 entreprises par mois.",
+                "Création de contenus hebdomadaires pour les réseaux sociaux et le podcast « Relatos de un EBITDA »."
+              ]
+            },
+            {
+              "role": "Chercheuse – SEED Program Japon",
+              "company": "SEED Program – Association Gorom",
+              "location": "Medellín, Colombie / Yamanashi, Japon",
+              "period": "Juillet 2025 – Décembre 2025",
+              "summary": "Membre d'une équipe de conseil multinationale (Argentine, Brésil, Colombie, Japon) accompagnant Treasure Tourism sur son identité de marque et son expansion internationale.",
+              "highlights": [
+                "Élaboration d'une stratégie marketing et d'entrée sur le marché ciblant les visiteurs latino-américains, intégrant des pratiques de tourisme régénératif.",
+                "Élargissement de l'audience sur les réseaux sociaux (jusque-là surtout européenne et nord-américaine) vers l'Amérique latine et les pays asiatiques voisins.",
+                "Sur le plan opérationnel, réorientation de l'activité vers un modèle régénératif."
+              ]
+            },
+            {
+              "role": "Assistante administrative – Doctorat en Administration",
+              "company": "Communication, création de contenu et gestion de podcast",
+              "location": "Medellín, Colombie",
+              "period": "Juin 2025 – Décembre 2025",
+              "summary": "Soutien aux opérations du premier doctorat en administration de Colombie.",
+              "highlights": [
+                "Coordination des communications avec les doctorants.",
+                "Gestion du podcast du programme (structuration de la stratégie de publication et hausse de l'engagement sur Spotify) et création de contenus pour ses réseaux sociaux."
+              ]
+            },
+            {
+              "role": "Co-coordinatrice, directrice financière et chercheuse",
+              "company": "Groupe de recherche Global Citizen",
+              "location": "Medellín, Colombie",
+              "period": "Juillet 2023 – Juillet 2026",
+              "summary": "Coordination de la recherche, organisation des réunions et gestion du budget pour des projets portant sur les équipes internationales, la terminologie des affaires internationales et la politique éducative.",
+              "highlights": [
+                "Co-auteure d'un article analysant la qualité de l'enseignement de l'anglais en Colombie et sa corrélation avec le développement ainsi qu'avec les opportunités éducatives et professionnelles.",
+                "Présentation des résultats de ces projets de recherche au sein de RedCOLSI, plateforme nationale destinée aux chercheurs en Colombie."
+              ]
+            },
+            {
+              "role": "Membre des départements Rédaction et Marketing de NEXOS",
+              "company": "NEXOS, journal étudiant de l'Université EAFIT",
+              "location": "Medellín, Colombie",
+              "period": "Juillet 2024 – Juillet 2026",
+              "summary": "Publication d'articles analytiques ou littéraires et création de contenus visuels au sein des départements éditoriaux et marketing du journal étudiant de l'université, développant des compétences en recherche, communication, analyse critique et engagement d'audience.",
+              "highlights": []
+            }
+          ]
+        },
+        "education": {
+          "id": "formation",
+          "navLabel": "Formation",
+          "title": "Formation",
+          "items": [
+            {
+              "degree": "M1 Stratégie et Management à l'International (SMI)",
+              "school": "Université Paris-Saclay",
+              "location": "Paris, France",
+              "period": "Septembre 2026 – Août 2028",
+              "details": "Programme axé sur la stratégie et le management international : identification des risques géopolitiques, stratégies de croissance internationales, négociations multiculturelles et cas réels d'entreprise.",
+              "highlights": []
+            },
+            {
+              "degree": "Affaires Internationales, option Commerce International",
+              "school": "Universidad EAFIT",
+              "location": "Medellín, Colombie",
+              "period": "Janvier 2024 – Juin 2026",
+              "details": "Note : 4,6/5,0 (top 5 % de la promotion).",
+              "highlights": [
+                "Distinguée lors de la « Soirée de l'Excellence » parmi les 20 meilleurs résultats académiques du programme (sur plus de 1 800 étudiants).",
+                "Membre de l'équipe championne des « Olympiades Nationales d'Affaires Internationales » pendant 3 années consécutives.",
+                "Sélectionnée au McKinsey Forward Program et finaliste de l'étape nationale en Colombie du programme EY NextGen Women 2026.",
+                "Animation d'une conversation multilingue en français en partenariat avec l'institut de langues de l'Universidad EAFIT."
+              ]
+            },
+            {
+              "degree": "Échange académique en Affaires Internationales",
+              "school": "EM Strasbourg Business School",
+              "location": "Strasbourg, France",
+              "period": "Juillet 2024 – Décembre 2024",
+              "details": "",
+              "highlights": []
+            }
+          ]
+        },
+        "skills": {
+          "id": "competences",
+          "navLabel": "Compétences",
+          "title": "Compétences",
+          "items": [
+            {
+              "name": "Compétences techniques",
+              "tags": [
+                "Recherche",
+                "Planification logistique",
+                "Conditions d'accès aux marchés",
+                "Développement d'identité de marque",
+                "Internationalisation",
+                "Communication",
+                "Organisation d'événements",
+                "Gestion des médias et de campagnes",
+                "Stratégie marketing"
+              ]
+            },
+            {
+              "name": "Outils numériques",
+              "tags": [
+                "Canva",
+                "Pack Office",
+                "Google Analytics",
+                "Google Ads",
+                "LinkedIn Ads",
+                "Macmap",
+                "Legiscomex"
+              ]
+            }
+          ]
+        },
+        "languages": {
+          "id": "langues",
+          "navLabel": "Langues",
+          "title": "Langues",
+          "items": [
+            {
+              "name": "Espagnol",
+              "level": "Langue maternelle",
+              "certification": ""
+            },
+            {
+              "name": "Anglais",
+              "level": "Courant",
+              "certification": "C1 (IELTS)"
+            },
+            {
+              "name": "Français",
+              "level": "Courant",
+              "certification": "C1 (DALF)"
+            },
+            {
+              "name": "Allemand",
+              "level": "Niveau A1",
+              "certification": ""
+            }
+          ]
+        },
+        "projects": {
+          "id": "projets",
+          "navLabel": "Projets",
+          "title": "Projets",
+          "items": [
+            {
+              "name": "L'Oréal Brandstorm Global Innovation Challenge",
+              "context": "Réimaginer l'avenir de la parfumerie et du secteur du luxe · Medellín, Colombie",
+              "period": "Janvier 2026 – Avril 2026",
+              "description": "Développement d'un concept d'innovation orienté marché pour le challenge L'Oréal : une expérience unique et personnalisable, évolutive et valorisante, créant de la valeur pour les artisans, les communautés et les clients.",
+              "tags": ["Innovation", "Luxe", "Stratégie marché"],
+              "url": "",
+              "urlLabel": ""
+            },
+            {
+              "name": "Plan d'internationalisation pour INEXMODA",
+              "context": "Chercheuse – projet sélectionné pour Colombia Moda · Medellín, Colombie",
+              "period": "Janvier 2025 – Juillet 2025",
+              "description": "Élaboration d'un plan d'internationalisation pour le secteur du resortwear avec INEXMODA, ciblant l'Australie et le Mexique : analyse de marché (segments cibles, modes d'entrée, quantités initiales, points de vente stratégiques) et stratégie marketing et de communication présentée à Colombia Moda.",
+              "tags": ["Internationalisation", "Analyse de marché", "Marketing"],
+              "url": "",
+              "urlLabel": ""
+            },
+            {
+              "name": "Conseil pour Drink Chelada's",
+              "context": "Charte de marque, plan marketing et canaux de vente · Medellín, Colombie",
+              "period": "Octobre 2025",
+              "description": "Diagnostic stratégique de Drink Chelada's et recommandations S.M.A.R.T. pour renforcer sa culture, ses principes fondamentaux et sa raison d'être, ainsi qu'une stratégie marketing globale pour améliorer sa différenciation et sa compétitivité dans le secteur des boissons en Colombie.",
+              "tags": ["Identité de marque", "Stratégie marketing", "Conseil"],
+              "url": "",
+              "urlLabel": ""
+            },
+            {
+              "name": "Global Entrepreneurship Experience Program",
+              "context": "Solutions sur mesure pour des communautés néo-zélandaises · Équipe internationale",
+              "period": "Mai 2025 – Juillet 2025",
+              "description": "Collaboration au sein d'une équipe internationale (Pays-Bas, Nouvelle-Zélande, Australie, Colombie, Rwanda, Royaume-Uni) pour concevoir un modèle économique autosuffisant visant à améliorer la sécurité alimentaire des familles maories à faibles revenus en Nouvelle-Zélande, aligné sur les ODD 2, 8, 12 et 15 des Nations Unies.",
+              "tags": ["Stratégie durable", "Impact social", "ODD"],
+              "url": "",
+              "urlLabel": ""
+            },
+            {
+              "name": "Étude d'externalisation, faisabilité et planification",
+              "context": "Sélection de fournisseurs chinois pour Quartec Engineering · Medellín, Colombie",
+              "period": "Janvier 2025 – Juillet 2025",
+              "description": "Projet d'équipe analysant les opportunités d'externalisation afin d'optimiser la chaîne d'approvisionnement d'une entreprise d'ingénierie : identification d'un fournisseur compétitif et élaboration d'une feuille de route de faisabilité et de logistique en vue d'une mise en œuvre.",
+              "tags": ["Logistique", "Externalisation", "Faisabilité"],
+              "url": "",
+              "urlLabel": ""
+            },
+            {
+              "name": "Guide d'exportation de la Colombie vers la Chine",
+              "context": "Processus d'exportation Colombie–Chine · Forums académiques régionaux et nationaux",
+              "period": "Janvier 2025 – Juillet 2025",
+              "description": "Rédaction d'un guide technique des procédures commerciales Colombie–Chine (logistique, réglementation, accès au marché), présenté lors de forums académiques régionaux et nationaux comme guide pour de nouveaux exportateurs.",
+              "tags": ["Commerce international", "Accès au marché", "Logistique"],
+              "url": "",
+              "urlLabel": ""
+            }
+          ]
+        },
+        "contact": {
+          "id": "contact",
+          "navLabel": "Contact",
+          "title": "Contact",
+          "intro": "",
+          "copyLabel": "Copier",
+          "copiedLabel": "Copié",
+          "items": [
+            {
+              "label": "E-mail",
+              "value": "nrestrepogiraldo@gmail.com",
+              "href": "mailto:nrestrepogiraldo@gmail.com",
+              "external": false,
+              "copyable": true,
+              "ariaLabel": "Envoyer un e-mail à nrestrepogiraldo@gmail.com"
+            },
+            {
+              "label": "LinkedIn",
+              "value": "www.linkedin.com/in/natalyrestrepog",
+              "href": "https://www.linkedin.com/in/natalyrestrepog",
+              "external": true,
+              "copyable": false,
+              "ariaLabel": "Ouvrir le profil LinkedIn de Nataly Restrepo Giraldo (nouvel onglet)"
+            },
+            {
+              "label": "Localisation",
+              "value": "Paris, France",
+              "href": "",
+              "external": false,
+              "copyable": false,
+              "ariaLabel": "Localisation : Paris, France"
+            }
+          ]
+        }
+      }
+    </script>
+
+    <script type="application/json" id="cv-data-en">
+      {
+        "meta": {
+          "pageTitle": "Nataly Restrepo Giraldo — International Strategy and Management Internship",
+          "languageCode": "en",
+          "languageToggleLabel": "FR",
+          "languageToggleAriaLabel": "View the CV in French",
+          "skipLinkLabel": "Skip to main content",
+          "navAriaLabel": "CV main navigation",
+          "menuOpenLabel": "Open the navigation menu",
+          "menuCloseLabel": "Close the navigation menu",
+          "printButtonLabel": "Print / PDF",
+          "printButtonAriaLabel": "Print the CV or save it as a PDF",
+          "footerText": "Online CV — A4 printable version.",
+          "footerLegalLabel": "Legal notice"
+        },
+        "header": {
+          "id": "en-tete",
+          "name": "Nataly Restrepo Giraldo",
+          "initials": "NR",
+          "monogramAlt": "Monogram for Nataly Restrepo Giraldo",
+          "photo": "./assets/profile.jpg",
+          "photoAlt": "Profile photo of Nataly Restrepo Giraldo",
+          "title": "Internship in International Strategy and Management",
+          "availability": "",
+          "tagline": "International Business graduate (top 5% of my class) and Master's student in Strategic Management at Université Paris-Saclay, with experience in multinational projects across Europe, Latin America, Asia and New Zealand.",
+          "links": [
+            {
+              "label": "Email",
+              "value": "nrestrepogiraldo@gmail.com",
+              "href": "mailto:nrestrepogiraldo@gmail.com",
+              "icon": "mail",
+              "external": false,
+              "ariaLabel": "Send an email to nrestrepogiraldo@gmail.com"
+            },
+            {
+              "label": "LinkedIn",
+              "value": "www.linkedin.com/in/natalyrestrepog",
+              "href": "https://www.linkedin.com/in/natalyrestrepog",
+              "icon": "linkedin",
+              "external": true,
+              "ariaLabel": "Nataly Restrepo Giraldo's LinkedIn profile (opens in a new tab)"
+            },
+            {
+              "label": "Location",
+              "value": "Paris, France",
+              "href": "",
+              "icon": "location",
+              "external": false,
+              "ariaLabel": "Location: Paris, France"
+            }
+          ]
+        },
+        "profile": {
+          "id": "profil",
+          "navLabel": "Profile",
+          "title": "Profile",
+          "paragraphs": [
+            "International Business graduate (top 5% of my class) with a specialization in international trade and global strategy. I am currently pursuing an M1 in International Strategy and Management at Université Paris-Saclay, following an academic exchange at EM Strasbourg Business School.",
+            "Experienced in multinational projects across Europe, Latin America, Japan, China and New Zealand, I have also presented research at Colombia's national RedCOLSI conferences. My interests include entrepreneurship, international trade, marketing, consulting and business solutions that create economic and social value."
+          ]
+        },
+        "experiences": {
+          "id": "experiences",
+          "navLabel": "Experience",
+          "title": "Professional Experience",
+          "items": [
+            {
+              "role": "Business Development and Marketing Analyst Intern",
+              "company": "ONEtoONE Corporate Finance",
+              "location": "Medellín, Colombia",
+              "period": "January 2026 – July 2026",
+              "summary": "Supported M&A operations by preparing transaction documents and coordinating communications with potential partners.",
+              "highlights": [
+                "Contributed to the Medellín office's new business development and marketing strategy, managing Google Ads and LinkedIn Ads campaigns.",
+                "Conducted strategic outreach to more than 1,000 companies per month.",
+                "Created weekly social media content and content for the podcast “Relatos de un EBITDA.”"
+              ]
+            },
+            {
+              "role": "Researcher — SEED Program Japan",
+              "company": "SEED Program — Gorom Association",
+              "location": "Medellín, Colombia / Yamanashi, Japan",
+              "period": "July 2025 – December 2025",
+              "summary": "Member of a multinational consulting team (Argentina, Brazil, Colombia and Japan) supporting Treasure Tourism with its brand identity and international expansion.",
+              "highlights": [
+                "Developed a marketing and market-entry strategy targeting Latin American visitors and incorporating regenerative tourism practices.",
+                "Expanded the social media audience beyond its primarily European and North American base to Latin America and neighboring Asian countries.",
+                "At the operational level, redirected the activity toward a regenerative model."
+              ]
+            },
+            {
+              "role": "Administrative Assistant — Doctoral Program in Business Administration",
+              "company": "Communications, Content Creation and Podcast Management",
+              "location": "Medellín, Colombia",
+              "period": "June 2025 – December 2025",
+              "summary": "Supported the operations of Colombia's first doctoral program in Business Administration.",
+              "highlights": [
+                "Coordinated communications with doctoral students.",
+                "Managed the program's podcast, shaping its publishing strategy and increasing Spotify engagement, and created content for its social media channels."
+              ]
+            },
+            {
+              "role": "Co-coordinator, Finance Director and Researcher",
+              "company": "Global Citizen Research Group",
+              "location": "Medellín, Colombia",
+              "period": "July 2023 – July 2026",
+              "summary": "Coordinated research, organized meetings and managed budgets for projects on international teams, international business terminology and education policy.",
+              "highlights": [
+                "Co-authored an article analyzing the quality of English-language teaching in Colombia and its correlation with development, educational opportunities and career prospects.",
+                "Presented the projects' findings at RedCOLSI, Colombia's national platform for researchers."
+              ]
+            },
+            {
+              "role": "Editorial and Marketing Team Member at NEXOS",
+              "company": "NEXOS, EAFIT University's student newspaper",
+              "location": "Medellín, Colombia",
+              "period": "July 2024 – July 2026",
+              "summary": "Published analytical and literary articles and created visual content for the university newspaper's editorial and marketing teams, developing skills in research, communication, critical analysis and audience engagement.",
+              "highlights": []
+            }
+          ]
+        },
+        "education": {
+          "id": "formation",
+          "navLabel": "Education",
+          "title": "Education",
+          "items": [
+            {
+              "degree": "M1 in International Strategy and Management (SMI)",
+              "school": "Université Paris-Saclay",
+              "location": "Paris, France",
+              "period": "September 2026 – August 2028",
+              "details": "Program focused on international strategy and management: identifying geopolitical risks, international growth strategies, cross-cultural negotiations and real-world business cases.",
+              "highlights": []
+            },
+            {
+              "degree": "International Business, specialization in International Trade",
+              "school": "Universidad EAFIT",
+              "location": "Medellín, Colombia",
+              "period": "January 2024 – June 2026",
+              "details": "GPA: 4.6/5.0 (top 5% of the class).",
+              "highlights": [
+                "Recognized at the “Soirée de l'Excellence” among the program's 20 top academic performers (out of more than 1,800 students).",
+                "Member of the champion team in the National International Business Olympiad for three consecutive years.",
+                "Selected for the McKinsey Forward Program and a national finalist in Colombia for the EY NextGen Women 2026 program.",
+                "Hosted a multilingual conversation in French in partnership with Universidad EAFIT's language institute."
+              ]
+            },
+            {
+              "degree": "Academic Exchange in International Business",
+              "school": "EM Strasbourg Business School",
+              "location": "Strasbourg, France",
+              "period": "July 2024 – December 2024",
+              "details": "",
+              "highlights": []
+            }
+          ]
+        },
+        "skills": {
+          "id": "competences",
+          "navLabel": "Skills",
+          "title": "Skills",
+          "items": [
+            {
+              "name": "Technical Skills",
+              "tags": [
+                "Research",
+                "Logistics Planning",
+                "Market Access Requirements",
+                "Brand Identity Development",
+                "Internationalization",
+                "Communication",
+                "Event Organization",
+                "Media and Campaign Management",
+                "Marketing Strategy"
+              ]
+            },
+            {
+              "name": "Digital Tools",
+              "tags": [
+                "Canva",
+                "Microsoft Office",
+                "Google Analytics",
+                "Google Ads",
+                "LinkedIn Ads",
+                "Macmap",
+                "Legiscomex"
+              ]
+            }
+          ]
+        },
+        "languages": {
+          "id": "langues",
+          "navLabel": "Languages",
+          "title": "Languages",
+          "items": [
+            {
+              "name": "Spanish",
+              "level": "Native",
+              "certification": ""
+            },
+            {
+              "name": "English",
+              "level": "Fluent",
+              "certification": "C1 (IELTS)"
+            },
+            {
+              "name": "French",
+              "level": "Fluent",
+              "certification": "C1 (DALF)"
+            },
+            {
+              "name": "German",
+              "level": "Beginner (A1)",
+              "certification": ""
+            }
+          ]
+        },
+        "projects": {
+          "id": "projets",
+          "navLabel": "Projects",
+          "title": "Projects",
+          "items": [
+            {
+              "name": "L'Oréal Brandstorm Global Innovation Challenge",
+              "context": "Reimagining the future of fragrance and luxury · Medellín, Colombia",
+              "period": "January 2026 – April 2026",
+              "description": "Developed a market-oriented innovation concept for the L'Oréal challenge: a unique, customizable and scalable experience that creates value for artisans, communities and customers.",
+              "tags": ["Innovation", "Luxury", "Market Strategy"],
+              "url": "",
+              "urlLabel": ""
+            },
+            {
+              "name": "Internationalization Plan for INEXMODA",
+              "context": "Researcher — project selected for Colombia Moda · Medellín, Colombia",
+              "period": "January 2025 – July 2025",
+              "description": "Developed an internationalization plan for the resortwear sector with INEXMODA, targeting Australia and Mexico: market analysis (target segments, entry modes, initial quantities and strategic points of sale) and a marketing and communications strategy presented at Colombia Moda.",
+              "tags": ["Internationalization", "Market Analysis", "Marketing"],
+              "url": "",
+              "urlLabel": ""
+            },
+            {
+              "name": "Consulting Project for Drink Chelada's",
+              "context": "Brand guidelines, marketing plan and sales channels · Medellín, Colombia",
+              "period": "October 2025",
+              "description": "Strategic assessment of Drink Chelada's and SMART recommendations to strengthen its culture, core principles and purpose, alongside a comprehensive marketing strategy to improve differentiation and competitiveness in Colombia's beverage sector.",
+              "tags": ["Brand Identity", "Marketing Strategy", "Consulting"],
+              "url": "",
+              "urlLabel": ""
+            },
+            {
+              "name": "Global Entrepreneurship Experience Program",
+              "context": "Tailored solutions for New Zealand communities · International team",
+              "period": "May 2025 – July 2025",
+              "description": "Collaborated with an international team (the Netherlands, New Zealand, Australia, Colombia, Rwanda and the UK) to design a self-sustaining business model aimed at improving food security for low-income Māori families in New Zealand, aligned with the United Nations Sustainable Development Goals 2, 8, 12 and 15.",
+              "tags": ["Sustainable Strategy", "Social Impact", "SDGs"],
+              "url": "",
+              "urlLabel": ""
+            },
+            {
+              "name": "Outsourcing, Feasibility and Planning Study",
+              "context": "Identifying Chinese suppliers for Quartec Engineering · Medellín, Colombia",
+              "period": "January 2025 – July 2025",
+              "description": "Team project analyzing outsourcing opportunities to optimize an engineering company's supply chain: identified a competitive supplier and developed a feasibility and logistics roadmap for implementation.",
+              "tags": ["Logistics", "Outsourcing", "Feasibility"],
+              "url": "",
+              "urlLabel": ""
+            },
+            {
+              "name": "Export Guide from Colombia to China",
+              "context": "Colombia–China export procedures · Regional and national academic forums",
+              "period": "January 2025 – July 2025",
+              "description": "Wrote a technical guide to Colombia–China trade procedures (logistics, regulations and market access), presented at regional and national academic forums as a resource for new exporters.",
+              "tags": ["International Trade", "Market Access", "Logistics"],
+              "url": "",
+              "urlLabel": ""
+            }
+          ]
+        },
+        "contact": {
+          "id": "contact",
+          "navLabel": "Contact",
+          "title": "Contact",
+          "intro": "",
+          "copyLabel": "Copy",
+          "copiedLabel": "Copied",
+          "items": [
+            {
+              "label": "Email",
+              "value": "nrestrepogiraldo@gmail.com",
+              "href": "mailto:nrestrepogiraldo@gmail.com",
+              "external": false,
+              "copyable": true,
+              "ariaLabel": "Send an email to nrestrepogiraldo@gmail.com"
+            },
+            {
+              "label": "LinkedIn",
+              "value": "www.linkedin.com/in/natalyrestrepog",
+              "href": "https://www.linkedin.com/in/natalyrestrepog",
+              "external": true,
+              "copyable": false,
+              "ariaLabel": "Open Nataly Restrepo Giraldo's LinkedIn profile in a new tab"
+            },
+            {
+              "label": "Location",
+              "value": "Paris, France",
+              "href": "",
+              "external": false,
+              "copyable": false,
+              "ariaLabel": "Location: Paris, France"
+            }
+          ]
+        }
+      }
+    </script>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

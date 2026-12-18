@@ -1,0 +1,112 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 13mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #2a2a2e !important;
+    font-size: 10pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  #en-tete {
+    width: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 0 1rem !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    color: #2a2a2e !important;
+    box-shadow: none !important;
+  }
+
+  #en-tete::before {
+    display: none !important;
+  }
+
+  #en-tete > div:first-child,
+  #en-tete > p,
+  #en-tete > ul {
+    width: auto !important;
+    max-width: 70% !important;
+  }
+
+  #en-tete > div:first-child > div:first-child > img {
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    width: 4rem !important;
+    height: 5.33rem !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #en-tete h1,
+  #en-tete p,
+  #en-tete a,
+  #en-tete span {
+    color: #2a2a2e !important;
+  }
+
+  [data-hero-animate],
+  [data-skill-card],
+  [data-project-card] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-project-viewport] {
+    overflow: visible !important;
+  }
+
+  [data-project-track] {
+    display: grid !important;
+    width: auto !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.625rem !important;
+    transform: none !important;
+  }
+
+  [data-project-card] {
+    width: auto !important;
+    max-width: none !important;
+    flex: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  article,
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: #2a2a2e !important;
+  }
+
+  a[data-print-url="true"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    color: #524b50;
+    word-break: break-all;
+  }
+}
